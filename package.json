@@ -1,0 +1,88 @@
+{
+  "name": "@trustadd/x402-guard",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Check before you pay: a TrustAdd Payment guard for x402 and MPP clients. Refuses red-flag payees and endpoints just before your agent signs a payment.",
+  "main": "./build/index.js",
+  "types": "./build/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./build/index.d.ts",
+      "default": "./build/index.js"
+    },
+    "./x402": {
+      "types": "./build/x402.d.ts",
+      "default": "./build/x402.js"
+    },
+    "./mpp": {
+      "types": "./build/mpp.d.ts",
+      "default": "./build/mpp.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "x402": [
+        "build/x402.d.ts"
+      ],
+      "mpp": [
+        "build/mpp.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "build",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "prepublishOnly": "npm run test:run && npm run build"
+  },
+  "peerDependencies": {
+    "@x402/core": "^2.34.0",
+    "mppx": ">=0.23.4 <1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@x402/core": {
+      "optional": true
+    },
+    "mppx": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@x402/axios": "^2.34.0",
+    "@x402/core": "^2.34.0",
+    "@x402/fetch": "^2.34.0",
+    "axios": "^1.20.0",
+    "mppx": "^0.23.4",
+    "typescript": "^5.7.0",
+    "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "x402",
+    "mpp",
+    "tempo",
+    "trust",
+    "payments",
+    "agent",
+    "ai-agent",
+    "erc8004",
+    "guard"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/All-The-New/trustadd.git",
+    "directory": "packages/trustadd-x402-guard"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/All-The-New/trustadd-x402-guard#readme"
+}
