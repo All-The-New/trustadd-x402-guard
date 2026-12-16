@@ -8,6 +8,9 @@
 
 It refuses only clear red flags, and it never breaks your payments when TrustAdd is slow or down.
 
+Docs: [Check before you pay](https://trustadd.com/trust-api#check-before-you-pay) on trustadd.com, and the
+[Trust API reference](https://github.com/All-The-New/trustadd/blob/main/docs/trust-api.md#check-before-you-pay).
+
 ## Setup (x402 v2: `@x402/fetch` or `@x402/axios`)
 
 ```ts
